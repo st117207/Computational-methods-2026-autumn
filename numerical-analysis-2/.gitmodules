@@ -1,0 +1,6 @@
+[submodule "common"]
+	path = common
+	url = https://git@git.sourcecraft.dev/kats-v-m/numerical-analysis-common.git
+[submodule "external/matrix-generation"]
+	path = external/matrix-generation
+	url = https://git.sourcecraft.dev/kats-v-m/matrix-generation.git

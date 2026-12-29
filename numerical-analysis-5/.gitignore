@@ -1,0 +1,6 @@
+build/
+.vscode/
+*.o
+*.exe
+*.out
+poisson_solver/src/my_main

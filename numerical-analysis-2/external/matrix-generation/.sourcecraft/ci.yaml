@@ -1,0 +1,19 @@
+on:
+  push:
+    - workflows: [build]
+      filter:
+        branches: ["main"]
+
+workflows:
+  build:
+    tasks:
+      - name: build-cmake
+        cubes:
+          - name: configure-and-build
+            image: ubuntu:24.04
+            script:
+              - apt-get update
+              - apt-get install -y --no-install-recommends ca-certificates cmake g++ make git
+              - cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+              - cmake --build build --config Release
+              - ctest --test-dir build --output-on-failure
